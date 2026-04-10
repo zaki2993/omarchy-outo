@@ -4,7 +4,7 @@ set -e
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DOTS="$DOTFILES_DIR/dots"
 
-link() {
+copy() {
   local src="$DOTS/$1"
   local dst="$HOME/$1"
 
@@ -14,26 +14,25 @@ link() {
   fi
 
   mkdir -p "$(dirname "$dst")"
-
-  # backup if exists and is not already our symlink
-  if [ -e "$dst" ] && [ ! -L "$dst" ]; then
-    mv "$dst" "${dst}.bak"
-    echo "  backed up $dst → ${dst}.bak"
-  fi
-
-  ln -sf "$src" "$dst"
-  echo "  linked $1"
+  rm -rf "$dst"
+  cp -r "$src" "$dst"
+  echo "  copied $1"
 }
 
 # shell & terminal
-link ".zshrc"
-link ".tmux.conf"
-link ".config/ghostty/config"
+copy ".zshrc"
+copy ".tmux.conf"
+copy ".config/ghostty/config"
 
-# hypr — only replace what we own, leave the rest (shaders, etc.)
-link ".config/hypr/hyprland.conf"
-link ".config/hypr/bindings.conf"
-link ".config/hypr/scripts"
+# hypr
+copy ".config/hypr/hyprland.conf"
+copy ".config/hypr/bindings.conf"
+copy ".config/hypr/scripts"
 
-# nvim — our full config
-link ".config/nvim"
+# waybar
+copy ".config/waybar"
+
+# nvim
+copy ".config/nvim"
+
+echo "✓ Configs applied"

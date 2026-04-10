@@ -4,6 +4,8 @@ set -e
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # ── Packages ────────────────────────────────────────────────
+echo "→ Syncing package database..."
+sudo pacman -Sy
 echo "→ Installing pacman packages..."
 
 PACMAN_PKGS=(

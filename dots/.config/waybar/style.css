@@ -1,0 +1,106 @@
+@import "../omarchy/current/theme/waybar.css";
+
+/* ==============================
+   WAYBAR BASE
+   ============================== */
+window#waybar {
+  background: transparent;
+  border: none;
+  color: @foreground;
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 11px;
+  padding: 0;
+  margin-bottom: -4px;
+}
+
+/* ==============================
+   CONTAINERS: NO BACKGROUND
+   ============================== */
+.modules-left,
+.modules-center,
+.modules-right {
+  background: transparent;
+}
+
+/* ==============================
+   SINGLE SOURCE OF TRUTH FOR TRANSPARENCY
+   ============================== */
+#clock,
+#workspaces,
+#custom-omarchy,
+#battery,
+#network,
+#bluetooth,
+#pulseaudio,
+#cpu,
+#tray {
+  background: rgba(30, 30, 46, 0.40); /* ↓ EXACT transparency */
+  padding: 1px 8px;
+  margin: 1px 3px;
+  border-radius: 8px;
+  color: @foreground;
+}
+
+/* ==============================
+   RIGHT SIDE — REMOVE DOUBLE PADDING
+   ============================== */
+#battery,
+#network,
+#bluetooth,
+#pulseaudio,
+#cpu,
+#tray {
+  margin: 1px 1px;      /* tighter so they merge visually */
+  padding: 1px 6px;
+}
+
+/* ==============================
+   WORKSPACES BUTTONS (NO BG)
+   ============================== */
+#workspaces button {
+  background: transparent;
+  padding: 0 4px;
+  margin: 0 1px;
+  border: none;
+  font: inherit;
+  color: inherit;
+}
+
+#workspaces button.empty {
+  opacity: 0.45;
+}
+
+/* ==============================
+   EDGE SPACING
+   ============================== */
+.modules-left {
+  margin-left: 3px;
+}
+
+.modules-right {
+  margin-right: 3px;
+}
+
+/* ==============================
+   TOOLTIP
+   ============================== */
+tooltip {
+  padding: 4px;
+  background: rgba(20,20,28,0.95);
+  color: @foreground;
+  border-radius: 6px;
+  font-size: 10px;
+}
+
+/* ==============================
+   STATES (OPTIONAL)
+   ============================== */
+#battery.charging { color: #ffd166; }
+#battery.discharging.critical { color: #ff6b6b; }
+#cpu.warning { color: #ffb86b; }
+
+
+#custom-idle-indicator.active,
+#custom-notification-silencing-indicator.active {
+  color: #a55555;
+}
